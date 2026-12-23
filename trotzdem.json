@@ -1,0 +1,37 @@
+{
+  "trotzdem": 1,
+  "id": "opspile",
+  "name": "opspile",
+  "version": "0.1.0",
+  "about": "Threads you are in that wait for us become tasks. They go when a thread is resolved or waits for someone else.",
+  "main": "plugin.js",
+  "hosts": ["pile.aemstatus.net"],
+  "signIn": { "type": "oauth", "resource": "https://pile.aemstatus.net/mcp", "scope": "opspile" },
+  "sets": ["project", "area", "tags", "person", "priority"],
+  "touches": ["top3"],
+  "settings": [
+    {
+      "title": "Which threads",
+      "fields": [
+        { "key": "teams", "type": "list", "label": "Only from these teams", "note": "None ticked means all your teams.", "options": { "from": "plugin", "name": "teams" } },
+        {
+          "key": "who", "type": "choice", "label": "Threads", "default": "involves",
+          "options": [{ "value": "involves", "label": "I posted in or am mentioned in" }, { "value": "mentions", "label": "I am mentioned in" }]
+        },
+        { "key": "alerts", "type": "switch", "label": "Automated alerts, too" }
+      ]
+    },
+    {
+      "title": "What the tasks get",
+      "fields": [
+        { "key": "customers", "type": "table", "label": "Customers", "note": "The customers of your threads in the last 90 days.", "options": { "from": "plugin", "name": "customers" }, "columns": ["project", "area", "tags", "person"] },
+        {
+          "key": "urgency", "type": "table", "label": "Urgency", "columns": ["priority", "tags"],
+          "options": [{ "value": "critical", "label": "Critical" }, { "value": "high", "label": "High" }, { "value": "normal", "label": "Normal" }, { "value": "low", "label": "Low" }],
+          "default": { "critical": { "priority": "1" }, "high": { "priority": "2" } }
+        },
+        { "key": "top3", "type": "switch", "label": "Critical ones into the top 3", "note": "Works once you let the plugin put tasks in the top 3." }
+      ]
+    }
+  ]
+}
