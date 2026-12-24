@@ -7,22 +7,22 @@ It only reads: `whoami` and `list_threads` are the only tools it calls. The sign
 
 ## Add it
 
-1. In Trotzdem, open the settings (`⌘,`), go to Plugins and press `⏎` on "Add a plugin from GitHub".
+1. In Trotzdem, open the settings (`⌘,`), go to Plugins and press `⏎` on "Add a plugin".
 2. Type `benpeter/trotzdem-opspile`. The repository is private, so Trotzdem needs a GitHub account that can read it, under GitHub in the settings.
 3. Read what it may do, then press `⏎`.
-4. Press `⏎` on "Sign in". The browser opens opspile.
+4. Press `⏎` on "Sign in to opspile". The browser opens opspile.
 5. Under Customers, press `⏎` on one and type what its tasks get, such as `+example #a/work`.
 
 ## Settings
 
-- Teams. None ticked means all of yours.
-- Threads you posted in or are mentioned in, or only those you are mentioned in.
-- Automated alerts, off at first.
+- Include threads: where you posted or are mentioned, or only where you're mentioned.
+- Include automated alerts, off at first.
+- Teams. With none ticked, all of yours count.
+- Critical threads: like all others, also go into your top 3, or also get pinned. The last two ask for your leave when you pick them.
 - What each customer and each urgency means for a task. Critical starts as `!1`, high as `!2`.
-- What a critical thread gets on top: nothing, the top 3 or a pin. The last two work once you allow the plugin that, further up on the page.
 
-From 0.1.0 on: the switch for the top 3 is a choice now and starts at "nothing". Everything else you set stays.
+From 0.1.0 on: the switch for the top 3 is a choice now and starts at "like all others". Everything else you set stays.
 
-A new version says in `changes` in `trotzdem.json` what is new; Trotzdem shows it before an update. Raise `version` with it, and take the lines out when there is nothing to say. The builds of Trotzdem from before this field (1.7.0 up to build 25) refuse a plugin that has it.
+A new version says in `changes` in `trotzdem.json` what is new; Trotzdem shows it before a new version is installed. Raise `version` with it, and take the lines out when there is nothing to say. The builds of Trotzdem from before this field (1.7.0 up to build 25) refuse a plugin that has it.
 
 Threads without a link of their own make no task. How plugins work is in [Trotzdem's docs](https://github.com/benpeter/trotzdem-app/blob/main/docs/plugins.md).

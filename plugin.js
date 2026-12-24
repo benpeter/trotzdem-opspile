@@ -24,7 +24,7 @@ async function connect(request) {
   const call = async (method, params) => {
     const id = ++last;
     const res = await post({ jsonrpc: '2.0', id, method, params }, version);
-    if (!res.ok) throw new Error(`opspile answered ${res.status}`);
+    if (!res.ok) throw new Error(`opspile answered with an error (${res.status})`);
     session ??= res.headers['mcp-session-id'] ?? null;
     const answer = answerIn(res, id);
     if (!answer || answer.error) throw new Error(`opspile: ${answer?.error?.message ?? 'no answer'}`);
