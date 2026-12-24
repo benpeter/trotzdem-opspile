@@ -59,12 +59,13 @@ const idOf = (t) => `${t.last_activity} ${t.thread}`;
 export async function news({ request, settings, allowed, now }) {
   const tool = await connect(request);
   const list = await threads(tool, { ...who(settings), waiting_on: ['us'], resolved: false, since: ago(now, 30), ...(!settings.alerts && { type: ['conversation'] }) });
+  const special = { top3: settings.special === 'top3' && allowed.top3, pin: settings.special === 'pin' && allowed.pins };
   return {
     items: list.filter((t) => t.link && (!settings.teams.length || settings.teams.includes(t.team))).map((t) => {
       const [customer, urgency] = [settings.customers[t.customer] ?? {}, settings.urgency[t.urgency] ?? {}];
       return {
         id: idOf(t), url: t.link, name: t.customer ?? t.channel, title: t.title, lead: t.kind === 'question' ? 'Answer' : null, at: t.last_activity,
-        set: { ...customer, ...urgency, tags: [...(customer.tags ?? []), ...(urgency.tags ?? [])], top3: settings.top3 && allowed.top3 && t.urgency === 'critical' },
+        set: { ...customer, ...urgency, tags: [...(customer.tags ?? []), ...(urgency.tags ?? [])], ...(t.urgency === 'critical' && special) },
       };
     }),
   };

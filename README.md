@@ -11,14 +11,16 @@ It only reads: `whoami` and `list_threads` are the only tools it calls. The sign
 2. Type `benpeter/trotzdem-opspile`. The repository is private, so Trotzdem needs a GitHub account that can read it, under GitHub in the settings.
 3. Read what it may do, then press `⏎`.
 4. Press `⏎` on "Sign in". The browser opens opspile.
-5. Under Customers, say what each one means for you, such as `+example #a/work`.
+5. Under Customers, press `⏎` on one and type what its tasks get, such as `+example #a/work`.
 
 ## Settings
 
-- Only from these teams. None ticked means all of yours.
+- Teams. None ticked means all of yours.
 - Threads you posted in or are mentioned in, or only those you are mentioned in.
 - Automated alerts, off at first.
 - What each customer and each urgency means for a task. Critical starts as `!1`, high as `!2`.
-- Critical ones into the top 3, if you also let the plugin put tasks there.
+- What a critical thread gets on top: nothing, the top 3 or a pin. The last two work once you allow the plugin that, further up on the page.
+
+From 0.1.0 on: the switch for the top 3 is a choice now and starts at "nothing". Everything else you set stays.
 
 Threads without a link of their own make no task. How plugins work is in [Trotzdem's docs](https://github.com/benpeter/trotzdem-app/blob/main/docs/plugins.md).
