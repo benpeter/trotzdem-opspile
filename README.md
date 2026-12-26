@@ -8,7 +8,7 @@ It only reads: `whoami` and `list_threads` are the only tools it calls. The sign
 ## Add it
 
 1. In Trotzdem, open the settings (`⌘,`), go to Plugins and press `⏎` on "Add a plugin".
-2. Type `benpeter/trotzdem-opspile`. The repository is private, so Trotzdem needs a GitHub account that can read it, under GitHub in the settings.
+2. Type `benpeter/trotzdem-opspile`.
 3. Read what it may do, then press `⏎`.
 4. Press `⏎` on "Sign in to opspile". The browser opens opspile.
 5. Under Customers, press `⏎` on one and type what its tasks get, such as `+example #a/work`.
