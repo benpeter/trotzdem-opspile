@@ -2,12 +2,18 @@
   "trotzdem": 1,
   "id": "opspile",
   "name": "opspile",
-  "version": "0.2.1",
-  "changes": ["From now on, a new version says here what changed."],
+  "version": "0.3.0",
+  "changes": ["It now says itself what happens to your data, under Privacy on its page."],
   "about": "Threads you’re in that wait for you or your team become tasks.",
   "main": "plugin.js",
   "hosts": ["pile.aemstatus.net"],
   "signIn": { "type": "oauth", "resource": "https://pile.aemstatus.net/mcp", "scope": "opspile" },
+  "privacy": {
+    "consent": "opspile sees every few minutes that you ask for the threads you’re in.",
+    "sends": "Your opspile sign-in, and what it asks for: threads that wait for you, by time and kind. Nothing from your notes, and not what you set here for customers.",
+    "to": "opspile, at pile.aemstatus.net, which has these threads already.",
+    "keeps": "In opspile nothing is changed. Whether it logs these requests, and for how long, this plugin doesn’t know."
+  },
   "sets": ["project", "area", "tags", "person", "priority"],
   "touches": ["top3", "pins"],
   "settings": [
