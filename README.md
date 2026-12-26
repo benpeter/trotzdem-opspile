@@ -26,3 +26,5 @@ From 0.1.0 on: the switch for the top 3 is a choice now and starts at "like all 
 A new version says in `changes` in `trotzdem.json` what is new; Trotzdem shows it before a new version is installed. Raise `version` with it, and take the lines out when there is nothing to say. The builds of Trotzdem from before this field (1.7.0 up to build 25) refuse a plugin that has it.
 
 Threads without a link of their own make no task. How plugins work is in [Trotzdem's docs](https://github.com/benpeter/trotzdem-app/blob/main/docs/plugins.md).
+
+What happens to the data is in `privacy` in `trotzdem.json`. Trotzdem shows it before the plugin is added, on its page and when an update changes it. Versions before 1.9 don't know the field and refuse a version of the plugin that has it.
